@@ -408,34 +408,34 @@
     "kind": "Dish-name candidate"
   },
   "cheese veggie burger combo": {
-    "image": "/menu-images/f57c493dffb16688f3-099b0215f542.webp",
+    "image": "/menu-images/generated-combo-cheese-veggie-burger-578c32655cce.webp",
     "replacesImageRef": null,
-    "source": "https://commons.wikimedia.org/wiki/File:Vegetarian_meal.jpg",
-    "kind": "Canteen confirmation needed"
+    "source": "OpenAI image generation",
+    "kind": "AI-generated complete combo illustration"
   },
   "farm fresh pizza combo": {
-    "image": "/menu-images/f57c493dffb16688f3-099b0215f542.webp",
+    "image": "/menu-images/generated-combo-farm-fresh-pizza-759eea8bccc2.webp",
     "replacesImageRef": null,
-    "source": "https://commons.wikimedia.org/wiki/File:Vegetarian_meal.jpg",
-    "kind": "Canteen confirmation needed"
+    "source": "OpenAI image generation",
+    "kind": "AI-generated complete combo illustration"
   },
   "roll and coke combo": {
-    "image": "/menu-images/f57c493dffb16688f3-099b0215f542.webp",
+    "image": "/menu-images/generated-combo-roll-and-cola-a8af20600faa.webp",
     "replacesImageRef": null,
-    "source": "https://commons.wikimedia.org/wiki/File:Vegetarian_meal.jpg",
-    "kind": "Canteen confirmation needed"
+    "source": "OpenAI image generation",
+    "kind": "AI-generated complete combo illustration"
   },
   "south indian platter": {
-    "image": "/menu-images/f57c493dffb16688f3-099b0215f542.webp",
+    "image": "/menu-images/generated-combo-south-indian-platter-fc96bbd7b017.webp",
     "replacesImageRef": null,
-    "source": "https://commons.wikimedia.org/wiki/File:Vegetarian_meal.jpg",
-    "kind": "Canteen confirmation needed"
+    "source": "OpenAI image generation",
+    "kind": "AI-generated complete combo illustration"
   },
   "veg cheese grilled sandwich combo": {
-    "image": "/menu-images/f57c493dffb16688f3-099b0215f542.webp",
+    "image": "/menu-images/generated-combo-veg-cheese-sandwich-ad2869ee6565.webp",
     "replacesImageRef": null,
-    "source": "https://commons.wikimedia.org/wiki/File:Vegetarian_meal.jpg",
-    "kind": "Canteen confirmation needed"
+    "source": "OpenAI image generation",
+    "kind": "AI-generated complete combo illustration"
   },
   "black currant crusher": {
     "image": "/menu-images/web-320c6857ed36addba1a1-62c2648856cc.webp",
@@ -1512,28 +1512,28 @@
     "kind": "Canteen confirmation needed"
   },
   "belgian dark chocolate waffle combo": {
-    "image": "/menu-images/dd030c8bc662c2d83c-107d3f4131e2.webp",
+    "image": "/menu-images/generated-combo-dark-chocolate-waffle-35c12af875f4.webp",
     "replacesImageRef": null,
-    "source": "https://commons.wikimedia.org/wiki/File:Waffle,_Baytree_Waffle_House,_Remerton.jpg",
-    "kind": "Canteen confirmation needed"
+    "source": "OpenAI image generation",
+    "kind": "AI-generated complete combo illustration"
   },
   "mix chocolate waffle combo": {
-    "image": "/menu-images/dd030c8bc662c2d83c-107d3f4131e2.webp",
+    "image": "/menu-images/generated-combo-mixed-chocolate-waffle-15ff11469368.webp",
     "replacesImageRef": null,
-    "source": "https://commons.wikimedia.org/wiki/File:Waffle,_Baytree_Waffle_House,_Remerton.jpg",
-    "kind": "Canteen confirmation needed"
+    "source": "OpenAI image generation",
+    "kind": "AI-generated complete combo illustration"
   },
   "oreo kitkat waffle combo": {
-    "image": "/menu-images/dd030c8bc662c2d83c-107d3f4131e2.webp",
+    "image": "/menu-images/generated-combo-oreo-kitkat-waffle-11965d5fdbea.webp",
     "replacesImageRef": null,
-    "source": "https://commons.wikimedia.org/wiki/File:Waffle,_Baytree_Waffle_House,_Remerton.jpg",
-    "kind": "Canteen confirmation needed"
+    "source": "OpenAI image generation",
+    "kind": "AI-generated complete combo illustration"
   },
   "triple chocolate waffle combo": {
-    "image": "/menu-images/dd030c8bc662c2d83c-107d3f4131e2.webp",
+    "image": "/menu-images/generated-combo-triple-chocolate-waffle-04cc8b058266.webp",
     "replacesImageRef": null,
-    "source": "https://commons.wikimedia.org/wiki/File:Waffle,_Baytree_Waffle_House,_Remerton.jpg",
-    "kind": "Canteen confirmation needed"
+    "source": "OpenAI image generation",
+    "kind": "AI-generated complete combo illustration"
   },
   "belgian dark chocolate waffle": {
     "image": "/menu-images/web-9062610883c02f5f5e02-de8b0b277447.webp",

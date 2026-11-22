@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import references from '../src/data/menuImageReferences.json' with { type: 'json' };
+import { showMenuImage } from '../src/utils/menuRules.js';
 import { menuPhoto } from '../src/services/menuPhotos.js';
 import { canteenActiveOrderFirst } from '../src/utils/orderRules.js';
 
@@ -23,9 +24,16 @@ test('all reviewed menu references have real, bounded WebP files; owner uploads 
   assert.equal(menuPhoto({ name: 'New dish' }).image, '/food-placeholder.svg');
 });
 
-test('combo photos are optional and only owner-provided images are shown', () => {
-  for (const category of ['Combos', 'Waffle Combos']) {
-    assert.deepEqual(menuPhoto({ name: 'Roll and Coke Combo', category }), { image: null, illustrative: false });
-    assert.equal(menuPhoto({ name: 'Roll and Coke Combo', category, imageRef: 'https://owner.example/combo.jpg' }).image, 'https://owner.example/combo.jpg');
+test('combos display complete generated illustrations while owner uploads take precedence', () => {
+  for (const [name, mainDish] of [['Farm Fresh Pizza Combo', 'farm fresh pizza'], ['Cheese Veggie Burger Combo', 'cheese veggie burger'], ['Veg Cheese Grilled Sandwich Combo', 'veg cheese grilled sandwich'], ['Roll and Coke Combo', 'mix veg roll'], ['South Indian Platter', 'masala dosa'], ['Mix Chocolate Waffle Combo', 'mix chocolate waffle'], ['Belgian Dark Chocolate Waffle Combo', 'belgian dark chocolate waffle'], ['Oreo KitKat Waffle Combo', 'oreo kitkat waffle'], ['Triple Chocolate Waffle Combo', 'triple chocolate waffle']]) {
+    const item = {name, category: 'Combos'};
+    const photo = menuPhoto(item);
+    assert.match(photo.image, /^\/menu-images\/generated-combo-/);
+    assert.notEqual(photo.image, references[mainDish].image);
+    assert.equal(references[name.toLowerCase()].kind, 'AI-generated complete combo illustration');
+    assert.equal(photo.illustrative, true);
+    assert.equal(showMenuImage({...item, ...photo}), true);
+    assert.equal(menuPhoto({...item, imageRef: 'https://owner.example/combo.jpg'}).image, 'https://owner.example/combo.jpg');
   }
+  assert.equal(showMenuImage({category: 'Combos', ...menuPhoto({name: 'Unknown combo'})}), false);
 });

@@ -113,6 +113,27 @@ export function createOrdersRouter(config: Config, db: PrismaClient, options: Or
     res.json(result);
   });
 
+  router.post('/orders/:id/feedback', ...route('POST /orders/:id/feedback'), async (req, res) => {
+    const { actor } = await current(req);
+    if (actor.role !== 'STUDENT') throw new AppError(403, 'STUDENT_REQUIRED', 'Only the customer can leave feedback on their order.');
+    const id = res.locals.params.id;
+    const result = await orderTransaction(db, config.DB_TIMEOUT_MS, async tx => {
+      await tx.$queryRaw`SELECT id FROM users WHERE id = ${actor.id}::uuid FOR UPDATE`;
+      await createSessionReader(config, tx)(req);
+      const locked = await tx.$queryRaw<Array<{ id: string }>>`SELECT id FROM orders WHERE id = ${id}::uuid AND student_id = ${actor.id}::uuid FOR UPDATE`;
+      if (!locked.length) throw new AppError(404, 'ORDER_NOT_FOUND', 'Order not found.');
+      const order = await tx.order.findUniqueOrThrow({ where: { id }, include: orderInclude });
+      if (order.status !== 'COLLECTED') throw new AppError(409, 'ORDER_NOT_COLLECTED', 'You can leave feedback after collecting your order.');
+      if (order.feedback !== null) {
+        if (order.feedback !== req.body.feedback) throw new AppError(409, 'ORDER_FEEDBACK_SUBMITTED', 'Feedback has already been submitted for this order.');
+        return orderResponse(order); // Safe retry after a lost response, including concurrent submits.
+      }
+      const updated = await tx.order.update({ where: { id }, data: { feedback: req.body.feedback, feedbackAt: await serverNow(tx, options), version: { increment: 1 } }, include: orderInclude });
+      return orderResponse(updated);
+    });
+    res.json(result);
+  });
+
   const transitions = { accept: ['RECEIVED', 'ACCEPTED'], reject: ['RECEIVED', 'REJECTED'], prepare: ['ACCEPTED', 'PREPARING'], ready: ['PREPARING', 'READY'] } as const;
   for (const [action, [before, after]] of Object.entries(transitions)) {
     router.post('/orders/:id/' + action, ...route('POST /orders/:id/' + action), async (req, res) => {
@@ -194,6 +215,18 @@ export function createOrdersRouter(config: Config, db: PrismaClient, options: Or
     if (actor.role === 'ADMIN') return {};
     throw new AppError(403, 'ROLE_DENIED', 'Order access is unavailable.');
   }
+  router.get('/orders/previous-items', ...route('GET /orders/previous-items'), async (req, res) => {
+    const { actor } = await current(req);
+    if (actor.role !== 'STUDENT') throw new AppError(403, 'STUDENT_REQUIRED', 'Sign in to see your previously ordered items.');
+    // DISTINCT runs in PostgreSQL across all history, independent of the order-list page size.
+    const rows = await db.$queryRaw<Array<{ menuItemId: string }>>`
+      SELECT DISTINCT oi.menu_item_id AS "menuItemId"
+      FROM order_items oi JOIN orders o ON o.id = oi.order_id
+      WHERE o.student_id = ${actor.id}::uuid AND o.status <> 'REJECTED'
+        AND oi.menu_item_id IS NOT NULL
+      ORDER BY oi.menu_item_id`;
+    res.json({ menuItemIds: rows.map(row => row.menuItemId) });
+  });
   router.get('/orders/:id', ...route('GET /orders/:id'), async (req, res) => {
     const { actor } = await current(req);
     await expireUnpaidOrders(config, db, { AND: [scope(actor), { id: res.locals.params.id }] });

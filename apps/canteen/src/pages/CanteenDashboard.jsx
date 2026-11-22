@@ -66,6 +66,7 @@ export function CanteenOrderCard({ order }) {
     <p className="mt-2 text-sm text-gray-600">{order.items.map(item => `${item.name} × ${item.quantity}`).join(" · ")}</p>
     <OrderPayment order={order} staff compact />
     {order.rating && <p className="mt-2 text-sm font-bold text-[#185c3a]">Customer rating: {"★".repeat(order.rating)}{"☆".repeat(5-order.rating)} · {order.rating}/5</p>}
+    {order.feedback && <details className="mt-2 text-sm"><summary className="cursor-pointer text-xs font-bold text-[#185c3a]">Customer feedback</summary><p className="mt-2 whitespace-pre-wrap border-l-2 border-[#d7dfd2] pl-3 text-gray-700 [overflow-wrap:anywhere]">{order.feedback}</p></details>}
     {order.status === "REJECTED" && !isUnpaidOrder(order) && <p className="mt-2 text-sm text-red-700">{order.closedReason === 'STUDENT_CANCELLED' ? 'Student cancelled before payment.' : 'Order rejected.'}</p>}
     {actionError && <div role="alert" className="mt-3 text-sm text-red-600"><p>{actionError.message}</p><button disabled={actionError.recovering} onClick={() => { void retryOrderAction(order.id).catch(() => {}); }} className="mt-2 rounded-lg border px-3 py-2 font-bold disabled:opacity-50">Retry update</button></div>}
   </article>;

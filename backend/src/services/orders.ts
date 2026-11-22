@@ -34,6 +34,7 @@ export function orderResponse(order: LoadedOrder) {
     rewardTokenCost: order.executionMode === 'REWARD' ? (order.rewardTokenCost ?? 100) : null,
     totalPaise: order.totalPaise, pickupAt: order.pickupAt.toISOString(), codeDay: order.codeDay.toISOString().slice(0, 10),
     orderCode: order.orderCode!, version: order.version, createdAt: order.createdAt.toISOString(),
+    feedback: order.feedback ?? null, feedbackAt: order.feedbackAt?.toISOString() ?? null,
     rating: order.rating ?? null, ratedAt: order.ratedAt?.toISOString() ?? null,
     collectedAt: order.collectedAt?.toISOString() ?? null, pickupVerifiedBy: order.pickupVerifiedBy,
     items: order.items.map(line => ({ id: line.id, menuItemId: line.menuItemId, name: line.name, quantity: line.quantity, unitPricePaise: line.unitPricePaise, ...(line.offerId ? { originalUnitPricePaise: line.originalUnitPricePaise, offerId: line.offerId, offerName: line.offerName } : {}) })),

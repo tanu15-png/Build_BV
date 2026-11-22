@@ -64,6 +64,8 @@ export type OrderMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   rating: number | null
+  feedback: string | null
+  feedbackAt: Date | null
   ratedAt: Date | null
   collectedAt: Date | null
   pickupVerifiedBy: string | null
@@ -93,6 +95,8 @@ export type OrderMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   rating: number | null
+  feedback: string | null
+  feedbackAt: Date | null
   ratedAt: Date | null
   collectedAt: Date | null
   pickupVerifiedBy: string | null
@@ -122,6 +126,8 @@ export type OrderCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   rating: number
+  feedback: number
+  feedbackAt: number
   ratedAt: number
   collectedAt: number
   pickupVerifiedBy: number
@@ -167,6 +173,8 @@ export type OrderMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   rating?: true
+  feedback?: true
+  feedbackAt?: true
   ratedAt?: true
   collectedAt?: true
   pickupVerifiedBy?: true
@@ -196,6 +204,8 @@ export type OrderMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   rating?: true
+  feedback?: true
+  feedbackAt?: true
   ratedAt?: true
   collectedAt?: true
   pickupVerifiedBy?: true
@@ -225,6 +235,8 @@ export type OrderCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   rating?: true
+  feedback?: true
+  feedbackAt?: true
   ratedAt?: true
   collectedAt?: true
   pickupVerifiedBy?: true
@@ -341,6 +353,8 @@ export type OrderGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   rating: number | null
+  feedback: string | null
+  feedbackAt: Date | null
   ratedAt: Date | null
   collectedAt: Date | null
   pickupVerifiedBy: string | null
@@ -393,6 +407,8 @@ export type OrderWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   rating?: Prisma.IntNullableFilter<"Order"> | number | null
+  feedback?: Prisma.StringNullableFilter<"Order"> | string | null
+  feedbackAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   ratedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   collectedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   pickupVerifiedBy?: Prisma.UuidNullableFilter<"Order"> | string | null
@@ -430,6 +446,8 @@ export type OrderOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   rating?: Prisma.SortOrderInput | Prisma.SortOrder
+  feedback?: Prisma.SortOrderInput | Prisma.SortOrder
+  feedbackAt?: Prisma.SortOrderInput | Prisma.SortOrder
   ratedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   collectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   pickupVerifiedBy?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -472,6 +490,8 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   rating?: Prisma.IntNullableFilter<"Order"> | number | null
+  feedback?: Prisma.StringNullableFilter<"Order"> | string | null
+  feedbackAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   ratedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   collectedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   pickupVerifiedBy?: Prisma.UuidNullableFilter<"Order"> | string | null
@@ -509,6 +529,8 @@ export type OrderOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   rating?: Prisma.SortOrderInput | Prisma.SortOrder
+  feedback?: Prisma.SortOrderInput | Prisma.SortOrder
+  feedbackAt?: Prisma.SortOrderInput | Prisma.SortOrder
   ratedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   collectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   pickupVerifiedBy?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -546,6 +568,8 @@ export type OrderScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Order"> | Date | string
   rating?: Prisma.IntNullableWithAggregatesFilter<"Order"> | number | null
+  feedback?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  feedbackAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   ratedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   collectedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Order"> | Date | string | null
   pickupVerifiedBy?: Prisma.UuidNullableWithAggregatesFilter<"Order"> | string | null
@@ -573,6 +597,8 @@ export type OrderCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -610,6 +636,8 @@ export type OrderUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -643,6 +671,8 @@ export type OrderUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -680,6 +710,8 @@ export type OrderUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -715,6 +747,8 @@ export type OrderCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -742,6 +776,8 @@ export type OrderUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -771,6 +807,8 @@ export type OrderUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -821,6 +859,8 @@ export type OrderCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   rating?: Prisma.SortOrder
+  feedback?: Prisma.SortOrder
+  feedbackAt?: Prisma.SortOrder
   ratedAt?: Prisma.SortOrder
   collectedAt?: Prisma.SortOrder
   pickupVerifiedBy?: Prisma.SortOrder
@@ -857,6 +897,8 @@ export type OrderMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   rating?: Prisma.SortOrder
+  feedback?: Prisma.SortOrder
+  feedbackAt?: Prisma.SortOrder
   ratedAt?: Prisma.SortOrder
   collectedAt?: Prisma.SortOrder
   pickupVerifiedBy?: Prisma.SortOrder
@@ -886,6 +928,8 @@ export type OrderMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   rating?: Prisma.SortOrder
+  feedback?: Prisma.SortOrder
+  feedbackAt?: Prisma.SortOrder
   ratedAt?: Prisma.SortOrder
   collectedAt?: Prisma.SortOrder
   pickupVerifiedBy?: Prisma.SortOrder
@@ -1104,6 +1148,8 @@ export type OrderCreateWithoutStudentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1139,6 +1185,8 @@ export type OrderUncheckedCreateWithoutStudentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1203,6 +1251,8 @@ export type OrderScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Order"> | Date | string
   rating?: Prisma.IntNullableFilter<"Order"> | number | null
+  feedback?: Prisma.StringNullableFilter<"Order"> | string | null
+  feedbackAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   ratedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   collectedAt?: Prisma.DateTimeNullableFilter<"Order"> | Date | string | null
   pickupVerifiedBy?: Prisma.UuidNullableFilter<"Order"> | string | null
@@ -1230,6 +1280,8 @@ export type OrderCreateWithoutCanteenInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1265,6 +1317,8 @@ export type OrderUncheckedCreateWithoutCanteenInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1324,6 +1378,8 @@ export type OrderCreateWithoutPickupCredentialInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1360,6 +1416,8 @@ export type OrderUncheckedCreateWithoutPickupCredentialInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1408,6 +1466,8 @@ export type OrderUpdateWithoutPickupCredentialInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1444,6 +1504,8 @@ export type OrderUncheckedUpdateWithoutPickupCredentialInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1476,6 +1538,8 @@ export type OrderCreateWithoutItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1512,6 +1576,8 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1560,6 +1626,8 @@ export type OrderUpdateWithoutItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1596,6 +1664,8 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1628,6 +1698,8 @@ export type OrderCreateWithoutEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1664,6 +1736,8 @@ export type OrderUncheckedCreateWithoutEventsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1712,6 +1786,8 @@ export type OrderUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1748,6 +1824,8 @@ export type OrderUncheckedUpdateWithoutEventsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1780,6 +1858,8 @@ export type OrderCreateWithoutAllocationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1816,6 +1896,8 @@ export type OrderUncheckedCreateWithoutAllocationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1864,6 +1946,8 @@ export type OrderUpdateWithoutAllocationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1900,6 +1984,8 @@ export type OrderUncheckedUpdateWithoutAllocationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1932,6 +2018,8 @@ export type OrderCreateWithoutNotificationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -1968,6 +2056,8 @@ export type OrderUncheckedCreateWithoutNotificationsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -2016,6 +2106,8 @@ export type OrderUpdateWithoutNotificationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2052,6 +2144,8 @@ export type OrderUncheckedUpdateWithoutNotificationsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2084,6 +2178,8 @@ export type OrderCreateWithoutIdempotencyKeysInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -2120,6 +2216,8 @@ export type OrderUncheckedCreateWithoutIdempotencyKeysInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -2168,6 +2266,8 @@ export type OrderUpdateWithoutIdempotencyKeysInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2204,6 +2304,8 @@ export type OrderUncheckedUpdateWithoutIdempotencyKeysInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2237,6 +2339,8 @@ export type OrderCreateManyStudentInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -2264,6 +2368,8 @@ export type OrderUpdateWithoutStudentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2299,6 +2405,8 @@ export type OrderUncheckedUpdateWithoutStudentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2333,6 +2441,8 @@ export type OrderUncheckedUpdateManyWithoutStudentInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2361,6 +2471,8 @@ export type OrderCreateManyCanteenInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   rating?: number | null
+  feedback?: string | null
+  feedbackAt?: Date | string | null
   ratedAt?: Date | string | null
   collectedAt?: Date | string | null
   pickupVerifiedBy?: string | null
@@ -2388,6 +2500,8 @@ export type OrderUpdateWithoutCanteenInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2423,6 +2537,8 @@ export type OrderUncheckedUpdateWithoutCanteenInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2457,6 +2573,8 @@ export type OrderUncheckedUpdateManyWithoutCanteenInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   rating?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  feedback?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  feedbackAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   ratedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   collectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pickupVerifiedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2544,6 +2662,8 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdAt?: boolean
   updatedAt?: boolean
   rating?: boolean
+  feedback?: boolean
+  feedbackAt?: boolean
   ratedAt?: boolean
   collectedAt?: boolean
   pickupVerifiedBy?: boolean
@@ -2582,6 +2702,8 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   createdAt?: boolean
   updatedAt?: boolean
   rating?: boolean
+  feedback?: boolean
+  feedbackAt?: boolean
   ratedAt?: boolean
   collectedAt?: boolean
   pickupVerifiedBy?: boolean
@@ -2613,6 +2735,8 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   createdAt?: boolean
   updatedAt?: boolean
   rating?: boolean
+  feedback?: boolean
+  feedbackAt?: boolean
   ratedAt?: boolean
   collectedAt?: boolean
   pickupVerifiedBy?: boolean
@@ -2644,12 +2768,14 @@ export type OrderSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   rating?: boolean
+  feedback?: boolean
+  feedbackAt?: boolean
   ratedAt?: boolean
   collectedAt?: boolean
   pickupVerifiedBy?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studentId" | "canteenId" | "status" | "executionMode" | "paymentStatus" | "razorpayOrderId" | "razorpayPaymentId" | "paymentKeyId" | "paymentDeadline" | "paymentPaidAt" | "paymentLeaseUntil" | "paymentNextCheckAt" | "closedReason" | "totalPaise" | "rewardTokenCost" | "pickupAt" | "codeDay" | "orderCode" | "version" | "createdAt" | "updatedAt" | "rating" | "ratedAt" | "collectedAt" | "pickupVerifiedBy", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "studentId" | "canteenId" | "status" | "executionMode" | "paymentStatus" | "razorpayOrderId" | "razorpayPaymentId" | "paymentKeyId" | "paymentDeadline" | "paymentPaidAt" | "paymentLeaseUntil" | "paymentNextCheckAt" | "closedReason" | "totalPaise" | "rewardTokenCost" | "pickupAt" | "codeDay" | "orderCode" | "version" | "createdAt" | "updatedAt" | "rating" | "feedback" | "feedbackAt" | "ratedAt" | "collectedAt" | "pickupVerifiedBy", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   student?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   canteen?: boolean | Prisma.CanteenDefaultArgs<ExtArgs>
@@ -2706,6 +2832,8 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     createdAt: Date
     updatedAt: Date
     rating: number | null
+    feedback: string | null
+    feedbackAt: Date | null
     ratedAt: Date | null
     collectedAt: Date | null
     pickupVerifiedBy: string | null
@@ -3163,6 +3291,8 @@ export interface OrderFieldRefs {
   readonly createdAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly rating: Prisma.FieldRef<"Order", 'Int'>
+  readonly feedback: Prisma.FieldRef<"Order", 'String'>
+  readonly feedbackAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly ratedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly collectedAt: Prisma.FieldRef<"Order", 'DateTime'>
   readonly pickupVerifiedBy: Prisma.FieldRef<"Order", 'String'>

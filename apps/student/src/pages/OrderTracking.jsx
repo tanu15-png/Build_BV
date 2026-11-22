@@ -1,3 +1,4 @@
+import OrderFeedback from '../components/OrderFeedback';
 import OrderRating from '../components/OrderRating';
 import { orderReturnLocation } from '@spoonate/portal/utils/orderNavigation';
 import OrderPayment from '@spoonate/portal/components/OrderPayment';
@@ -25,7 +26,7 @@ export default function OrderTracking() {
           {order.status === "REJECTED" && <p role="status" className="mt-8 rounded-xl bg-red-50 p-5 font-bold text-red-700">{order.closedReason === 'PAYMENT_EXPIRED' ? 'The unpaid payment window expired.' : order.closedReason === 'STUDENT_CANCELLED' ? 'You cancelled this unpaid order.' : 'The canteen rejected this order. No payment is required.'}</p>}
 
           {order.status === "COLLECTED" && <p className="mt-8 rounded-xl bg-green-50 p-5 font-bold text-green-700">Collected. Enjoy your food!</p>}
-          {order.status === "COLLECTED" && <OrderRating key={order.id} order={order} />}
+          {order.status === "COLLECTED" && <><OrderRating key={order.id} order={order} /><OrderFeedback key={`feedback-${order.id}`} order={order} /></>}
         </div>
       </main>
     </div>

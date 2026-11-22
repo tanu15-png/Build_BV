@@ -299,6 +299,8 @@ model Order {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz
   rating Int?
+  feedback String? @db.VarChar(1000)
+  feedbackAt DateTime? @map("feedback_at") @db.Timestamptz
   ratedAt DateTime? @map("rated_at") @db.Timestamptz
   collectedAt DateTime? @map("collected_at") @db.Timestamptz
   pickupVerifiedBy String? @map("pickup_verified_by") @db.Uuid

@@ -2719,6 +2719,8 @@ export const OrderScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   rating: 'rating',
+  feedback: 'feedback',
+  feedbackAt: 'feedbackAt',
   ratedAt: 'ratedAt',
   collectedAt: 'collectedAt',
   pickupVerifiedBy: 'pickupVerifiedBy'

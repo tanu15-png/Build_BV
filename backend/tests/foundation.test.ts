@@ -109,8 +109,11 @@ test('frontend fixtures enforce identity, quantity, campus domain, paise, status
   contracts['POST /orders/:id/reject']!.body.parse({ expectedVersion: 1 });
   assert.equal(contracts['POST /orders/:id/reject']!.body.safeParse({}).success, false);
   contracts['POST /orders/:id/rating']!.body.parse({ rating: 5 });
+  assert.deepEqual(contracts['POST /orders/:id/feedback']!.body.parse({ feedback: '  Great food!  ' }), {feedback: 'Great food!'});
+  for (const feedback of ['', '   ', 'x'.repeat(1001), 4]) assert.equal(contracts['POST /orders/:id/feedback']!.body.safeParse({ feedback }).success, false);
+  assert.equal(contracts['POST /orders/:id/feedback']!.body.safeParse({ feedback: 'Nice', studentId: 'foreign-user' }).success, false);
   for (const rating of [0, 6, 2.5, '5']) assert.equal(contracts['POST /orders/:id/rating']!.body.safeParse({ rating }).success, false);
-  assert.equal(Object.keys(contracts).length, 54);
+  assert.equal(Object.keys(contracts).length, 56);
 });
 test('validation handles body, params and parsed query with stable 422 envelope', async () => {
   const app = express(); app.use(requestId); app.use(express.json());

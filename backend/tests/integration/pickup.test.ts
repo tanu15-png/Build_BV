@@ -168,6 +168,58 @@ test('canteen-controlled collection and atomic staff handover', { skip: !url }, 
       await assert.rejects(db.order.update({ where: { id: order.id }, data: { rating: null } }));
     });
 
+    await t.test('feedback is owner-only, collected-only, bounded, durable and independent of ratings', async () => {
+      const order = await ready(), path = `/orders/${order.id}/feedback`;
+      assert.equal((await student.browser.request(path, 'POST', {feedback: 'Nice food'})).status, 409);
+      assert.equal((await collect(order)).status, 200);
+      assert.equal((await other.browser.request(path, 'POST', {feedback: 'Nice food'})).status, 404);
+      assert.equal((await staff.browser.request(path, 'POST', {feedback: 'Nice food'})).status, 403);
+      for (const feedback of ['', '   ', 'x'.repeat(1001), 3, null]) assert.equal((await student.browser.request(path, 'POST', {feedback})).status, 422);
+      assert.equal((await student.browser.request(path, 'POST', {feedback: 'Nice', studentId: other.user.id})).status, 422);
+      // A rating submitted previously must not hide or block written feedback.
+      assert.equal((await student.browser.request(`/orders/${order.id}/rating`, 'POST', {rating: 4})).status, 200);
+      const feedback = 'Delicious food! Please use less salt next time.\nThank you.';
+      const results = await Promise.all([student.browser.request(path, 'POST', {feedback: `  ${feedback}  `}), student.browser.request(path, 'POST', {feedback})]);
+      assert.deepEqual(results.map(result => result.status), [200, 200]);
+      assert.deepEqual(results[0].body, results[1].body);
+      assert.equal(results[0].body.feedback, feedback);
+      assert.equal(results[0].body.feedbackAt, now.toISOString());
+      assert.equal(results[0].body.rating, 4);
+      assert.equal(results[0].body.version, order.version + 3);
+      assert.equal((await student.browser.request(path, 'POST', {feedback: 'Different feedback'})).status, 409);
+      assert.equal((await student.browser.request(`/orders/${order.id}`)).body.feedback, feedback);
+      assert.equal((await staff.browser.request(`/orders/${order.id}`)).body.feedback, feedback);
+      const stored = await db.order.findUniqueOrThrow({where: {id: order.id}});
+      assert.equal(stored.feedback, feedback);
+      await assert.rejects(db.order.update({where: {id: order.id}, data: {feedback: ' '}}));
+      const unrated = await ready(); await collect(unrated);
+      assert.equal((await student.browser.request(`/orders/${unrated.id}/feedback`, 'POST', {feedback: 'Good portion'})).body.rating, null);
+      assert.equal((await student.browser.request(`/orders/${unrated.id}/rating`, 'POST', {rating: 5})).body.feedback, 'Good portion');
+    });
+
+    await t.test('order-again items are unique, student-scoped and independent of history pagination', async () => {
+      const path = '/orders/previous-items';
+      assert.equal((await staff.browser.request(path)).status, 403);
+      assert.equal((await new Browser().prepare().then(browser => browser.request(path))).status, 401);
+      assert.deepEqual((await other.browser.request(path)).body.menuItemIds, []);
+      assert.equal((await student.browser.request(path + '?studentId=' + other.user.id)).status, 422);
+      assert.deepEqual((await student.browser.request(path)).body.menuItemIds, [item.id]);
+      const old = await db.order.findFirstOrThrow({where: {studentId: student.user.id, status: 'COLLECTED'}});
+      const extra = await db.menuItem.create({data: {canteenId: canteen.id, categoryId: item.categoryId, name: 'Previously ordered old dish', pricePaise: 5000}});
+      await db.orderItem.create({data: {orderId: old.id, menuItemId: extra.id, name: extra.name, quantity: 1, unitPricePaise: 5000}});
+      now = new Date(now.getTime() + 1000);
+      const rejected = await advance(await placed(), 'reject');
+      const rejectedOnly = await db.menuItem.create({data: {canteenId: canteen.id, categoryId: item.categoryId, name: 'Rejected only dish', pricePaise: 5000}});
+      await db.orderItem.create({data: {orderId: rejected.id, menuItemId: rejectedOnly.id, name: rejectedOnly.name, quantity: 1, unitPricePaise: 5000}});
+      const lastPage = (await student.browser.request('/orders?limit=1')).body;
+      assert.equal(lastPage.items.length, 1);
+      assert(!lastPage.items[0].items.some((line: {menuItemId: string}) => line.menuItemId === extra.id));
+      const ids = (await student.browser.request(path)).body.menuItemIds;
+      assert.deepEqual(new Set(ids), new Set([item.id, extra.id]));
+      await db.menuItem.delete({where: {id: extra.id}});
+      assert.deepEqual((await student.browser.request(path)).body.menuItemIds, [item.id]);
+    });
+
     await t.test('paused canteens and existing READY orders need no credential or code', async () => {
       const order = await ready();
       await db.pickupCredential.create({ data: { orderId: order.id, encryptedCode: 'obsolete-credential', failedAttempts: 5, windowEndsAt: new Date(now.getTime() + 600000) } });
