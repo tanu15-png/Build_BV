@@ -26,7 +26,7 @@ export default function OrderTracking() {
           {order.status === "REJECTED" && <p role="status" className="mt-8 rounded-xl bg-red-50 p-5 font-bold text-red-700">{order.closedReason === 'PAYMENT_EXPIRED' ? 'The unpaid payment window expired.' : order.closedReason === 'STUDENT_CANCELLED' ? 'You cancelled this unpaid order.' : 'The canteen rejected this order. No payment is required.'}</p>}
 
           {order.status === "COLLECTED" && <p className="mt-8 rounded-xl bg-green-50 p-5 font-bold text-green-700">Collected. Enjoy your food!</p>}
-          {order.status === "COLLECTED" && <><OrderRating key={order.id} order={order} /><OrderFeedback key={`feedback-${order.id}`} order={order} /></>}
+          {order.status === "COLLECTED" && <section aria-label="Rate your order" className="mt-6 rounded-2xl border border-[#e9e4d5] bg-[#fff8e9] p-5"><h2 className="text-lg font-black text-[#203d2b]">How was your order?</h2><p className="mt-1 text-sm text-gray-500">Your feedback helps us improve.</p><OrderRating key={order.id} order={order} /><OrderFeedback key={`feedback-${order.id}`} order={order} /></section>}
         </div>
       </main>
     </div>
