@@ -29,7 +29,8 @@ function useRewardData() {
 }
 export function RewardsPanel({ staff = false }) {
   const location = useLocation();
-  const { data, error, setError, load } = useRewardData();
+  const { data, error, load } = useRewardData();
+  const [redeemError, setRedeemError] = useState('');
   const [pendingIds, setPendingIds] = useState({});
   const pending = useRef(new Set()), retries = useRef(new Map()), rewardStrip = useRef(null);
   const navigate = useNavigate();
@@ -39,14 +40,14 @@ export function RewardsPanel({ staff = false }) {
   async function redeem(reward) {
     if (pending.current.has(reward.id)) return;
     pending.current.add(reward.id);
-    setPendingIds(current => ({ ...current, [reward.id]: true })); setError('');
+    setPendingIds(current => ({ ...current, [reward.id]: true })); setRedeemError('');
     const identity = `${reward.id}:${reward.tokenCost}`;
     if (!retries.current.has(identity)) retries.current.set(identity, crypto.randomUUID());
     const key = retries.current.get(identity);
     try {
       const order = await api('/rewards/redeem', { method: 'POST', body: { rewardId: reward.id, expectedTokenCost: reward.tokenCost }, idempotencyKey: key });
       retries.current.delete(identity); navigate(`/dashboard/orders/${order.id}`, { state: { from: location.pathname + location.search + location.hash } });
-    } catch (issue) { setError(issue.message); } finally {
+    } catch (issue) { setRedeemError(issue.message); } finally {
       pending.current.delete(reward.id);
       setPendingIds(current => { const next = { ...current }; delete next[reward.id]; return next; });
     }
@@ -61,7 +62,8 @@ export function RewardsPanel({ staff = false }) {
     </div>}
 
     {staff && <div className="mt-5 flex flex-wrap items-center justify-between gap-4"><p className="font-bold">{data?.redemptions ?? '…'} reward orders · {rewards.filter(r => r.active).length} active rewards</p><Link to="/canteen/rewards" className="rounded-xl bg-[#ffd18a] px-5 py-3 font-bold text-[#174d33]">Manage reward items →</Link></div>}
-    {error && <p role="alert" className="mt-3">{error} <button onClick={() => load(true)} className="underline">Refresh rewards</button></p>}
+    {redeemError && <p role="alert" className="mt-3 text-sm">{redeemError}</p>}
+    {!data && error && <p role="status" className="mt-3 text-sm">Rewards couldn’t load. <button onClick={() => load(true)} className="underline">Retry</button></p>}
   </section>;
 }
 
