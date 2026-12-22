@@ -77,6 +77,9 @@ export function createPayments(config: Config, db: PrismaClient, fetcher: typeof
       const updated = await tx.order.update({ where: { id: fresh.id }, data: { status, paymentStatus: 'PAID', razorpayPaymentId: payment.id,
         paymentPaidAt: new Date(), closedReason: null, paymentLeaseUntil: null, paymentNextCheckAt: null, version: { increment: 1 } } });
       await changed(tx, fresh, status);
+      if (config.RECEIPT_AGENT_TOKEN && config.RECEIPT_CANTEEN_ID === fresh.canteenId) {
+        await tx.$executeRaw`UPDATE orders SET receipt_state = 'pending' WHERE id = ${fresh.id}::uuid`;
+      }
       await tx.auditLog.create({ data: { action: 'PAYMENT_CONFIRMED', target: `order:${fresh.id}`, actorId: fresh.studentId, requestId: `razorpay:${payment.id}`, metadata: { paymentId: payment.id, amountPaise: payment.amount } } });
       return updated;
     });

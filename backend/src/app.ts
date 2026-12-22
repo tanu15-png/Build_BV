@@ -1,4 +1,5 @@
 import { createOffersRouter } from './routes/offers.routes.js';
+import { receiptRouter } from './routes/receipt.routes.js';
 import { createPaymentWebhook, createPaymentsRouter } from './routes/payments.routes.js';
 import { createAnalyticsRouter } from './routes/analytics.routes.js';
 import { createBannersRouter } from './routes/banners.routes.js';
@@ -82,6 +83,7 @@ export function createApp(config: Config, db: PrismaClient,
   // Razorpay signatures cover the original bytes. Mount before JSON parsing and portal CSRF middleware.
   app.use('/api/payments/razorpay/webhook', createPaymentWebhook(config, db, catalogEvents, orderOptions.paymentFetch));
   app.use(express.json({ limit: config.JSON_LIMIT_BYTES, strict: true }));
+  app.use('/api/receipt-agent', receiptRouter(config, db));
   app.use('/health', createHealthRouter(() => db.$queryRawUnsafe('SELECT 1'), config.DB_TIMEOUT_MS));
   const api = Router();
   api.get('/canteens', async (_req, res) => {

@@ -8,6 +8,8 @@ export const envSchema = z.object({
   TRUST_PROXY_HOPS: z.coerce.number().int().min(0).max(3).default(0),
   PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   DATABASE_URL: databaseUrl,
+  RECEIPT_AGENT_TOKEN: z.string().min(32).optional(),
+  RECEIPT_CANTEEN_ID: z.uuid().optional(),
   MIGRATION_DATABASE_URL: databaseUrl.optional(),
   SUPABASE_URL: z.url().refine(v => v.startsWith('https://') && new URL(v).origin === v, 'Expected HTTPS project origin').optional(),
   SUPABASE_PUBLISHABLE_KEY: z.string().min(20).refine(v => v.startsWith('sb_publishable_'), 'Expected publishable key, never a secret key').optional(),

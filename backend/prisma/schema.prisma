@@ -276,6 +276,7 @@ model CartItem {
   @@map("cart_items")
 }
 model Order {
+  receiptState String? @map("receipt_state")
   id String @id @default(uuid()) @db.Uuid
   studentId String @map("student_id") @db.Uuid
   canteenId String @map("canteen_id") @db.Uuid
