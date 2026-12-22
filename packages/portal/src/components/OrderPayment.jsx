@@ -67,6 +67,15 @@ export default function OrderPayment({ order, staff = false, compact = false }) 
   </div>;
   return <section aria-label="Order payment" className={`${compact ? 'mt-3 p-4' : 'my-5 p-5'} rounded-xl border border-[#dce9df] bg-[#f2f7f3] text-[#203d2b]`}>
     <p className="font-bold">{deadlinePassed ? 'Payment window ended' : labels[order.paymentStatus] || 'Payment status unavailable'}</p>
+    {paid && <details className="mt-3">
+      <summary className="cursor-pointer font-semibold">View pickup slip</summary>
+      <div className="mt-2 max-w-xs rounded border bg-white p-4 font-mono text-sm">
+        <p>ONLINE PICKUP · TEST PAYMENT</p>
+        <p className="my-2 font-bold">Pickup code: {order.orderCode}</p>
+        {order.items.map(item => <p key={item.id ?? item.name}>{item.quantity} × {item.name}</p>)}
+        <p className="mt-2 font-bold">Paid: ₹{(order.totalPaise / 100).toFixed(2)}</p>
+      </div>
+    </details>}
     {order.paymentDeadline && !paid && order.status === 'ACCEPTED' && <div className={`mt-3 inline-flex items-center gap-3 rounded-xl border px-4 py-2 ${secondsRemaining <= 60 ? 'border-red-200 bg-red-50 text-red-700' : 'border-[#dce9df] bg-[#fffdf7] text-[#185c3a]'}`}>
       <span className="text-sm font-medium">{deadlinePassed ? 'Time expired' : 'Time left to pay'}</span>
       <span role="timer" aria-label="Payment time remaining" aria-live="off" className="font-mono text-2xl font-bold tabular-nums">{remainingTime}</span>
