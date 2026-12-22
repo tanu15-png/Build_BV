@@ -6,11 +6,24 @@ import { useNotifications } from '../hooks/useNotifications';
 import { useCatalogCart } from '../hooks/useCatalogCart';
 const OrderContext = createContext();
 export function OrderProvider({ children }) {
-  const { user, refreshSession } = useAuth();
+  const { user, authError, logoutPending, refreshSession } = useAuth();
   const remote = useCatalogCart(user);
   const notifications = useNotifications(user, refreshSession);
   const serverOrders = useRemoteOrders(user, remote.cafes, remote.refreshCatalog, notifications.refreshNotifications, refreshSession);
   const [notice, setNotice] = useState(null);
+  const [retrying, setRetrying] = useState(false);
+  const refreshErrors = [authError, remote.catalogError, serverOrders.ordersError].filter(Boolean);
+  const connectionError = refreshErrors.some(message => message.startsWith('Unable to reach SpoonAte.'));
+  async function retryRefresh() {
+    setRetrying(true);
+    try {
+      await Promise.allSettled([
+        ...(authError ? [refreshSession()] : []),
+        ...(remote.catalogError ? [remote.refreshCatalog()] : []),
+        ...(serverOrders.ordersError ? [serverOrders.refreshOrders()] : []),
+      ]);
+    } finally { setRetrying(false); }
+  }
   const noticeOwner = user ? `${user.id}:${user.role}:${user.canteenId || ''}` : '';
   useEffect(() => {
     if (!notice) return;
@@ -47,8 +60,10 @@ export function OrderProvider({ children }) {
     clearCart: () => performCart(remote.clearServerCart), toggleOrders, toggleFood,
   }}>
     {user && <p role="status" className="relative z-50 bg-amber-100 px-4 py-2 text-center text-sm text-amber-950">Test environment: no real money is collected. Orders are shared across devices.</p>}
-    {user && remote.catalogError && <div role="alert" className="relative z-50 bg-red-50 p-3 text-center text-red-800">{remote.catalogError} <button onClick={remote.refreshCatalog} className="ml-3 font-bold underline">Refresh menus and cart</button></div>}
-    {user && serverOrders.ordersError && <div role="alert" className="relative z-50 bg-red-50 p-3 text-center text-red-800">{serverOrders.ordersError} <button onClick={() => serverOrders.refreshOrders()} className="ml-3 font-bold underline">Refresh orders</button></div>}
+    {user && !logoutPending && refreshErrors.length > 0 && <div className="flex items-center justify-center gap-3 border-b border-amber-200 bg-amber-50 px-4 text-sm text-amber-950">
+      <span role="status">{connectionError ? 'Couldn’t refresh SpoonAte.' : refreshErrors[0]}</span>
+      <button type="button" disabled={retrying} onClick={retryRefresh} className="min-h-11 shrink-0 px-2 font-semibold underline disabled:opacity-60">{retrying ? 'Retrying…' : 'Retry'}</button>
+    </div>}
     {children}
     {notice && notice.owner === noticeOwner && <div role="status" className={`fixed ${user?.role === 'student' ? 'bottom-36 lg:bottom-20' : 'bottom-20'} left-5 right-5 z-50 mx-auto flex max-w-xl items-center justify-between gap-3 rounded-xl bg-[#185c3a] p-4 text-white shadow-xl`}><p>{notice.message}</p><button aria-label="Dismiss message" onClick={() => setNotice(null)} className="rounded border border-white/30 px-3 py-1">Close</button></div>}
   </OrderContext.Provider>;

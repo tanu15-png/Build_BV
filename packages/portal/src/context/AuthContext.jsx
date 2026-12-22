@@ -110,7 +110,7 @@ export function AuthProvider({ children }) {
     await api(`/canteens/${user.canteenId}/members/${id}/revoke`, { method: 'POST', body: { expectedVersion: member.version } });
     await refreshSession(); await refreshMembers();
   };
-  return <AuthContext.Provider value={{ user, loading, authError, refreshSession, login, logout,
+  return <AuthContext.Provider value={{ user, loading, authError, logoutPending: logoutRecovery.pending(), refreshSession, login, logout,
     canteenMembers, memberSummary, memberError, removeMember, loadMoreMembers: nextCursor ? () => refreshMembers(nextCursor) : null,
     pendingAuth: actions.pending, clearPending: actions.clear, resend: actions.resend,
     verifyEmail: async code => finish(await actions.verify(code)),
